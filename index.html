@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f1">
+  <title>یادبود سعید قدیانی</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 28px 16px;
+      display: grid; place-items: center;
+      background: #f7f5f1; color: #292824;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+    main {
+      width: min(100%, 440px); overflow: hidden;
+      background: #fff; border: 1px solid #e8e4dc;
+      border-radius: 22px; text-align: center;
+      box-shadow: 0 12px 40px rgba(40,35,25,.07);
+    }
+    .portrait {
+      display: block; width: 100%; max-height: 520px;
+      object-fit: cover; object-position: center 35%;
+      background: #fff;
+    }
+    .content { padding: 26px 24px 30px; }
+    h1 { margin: 0; font-size: 1.65rem; font-weight: 600; }
+    .caption { margin: 2px 0 20px; color: #77736c; font-size: .92rem; line-height: 1.9; }
+
+    .player-box {
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 14px; margin-bottom: 14px;
+      border: 1px solid #e8e4dc; border-radius: 16px;
+      background: #faf8f4;
+    }
+    .player-box:last-of-type { margin-bottom: 0; }
+    .player {
+      width: 100%; border: 0; border-radius: 14px; padding: 15px 18px;
+      background: #34332f; color: white; font: inherit; font-size: 1rem;
+      cursor: pointer;
+    }
+    .player:focus-visible { outline: 3px solid #b8a889; outline-offset: 3px; }
+    .song { margin: 0; color: #77736c; font-size: .85rem; }
+    .note { margin: 22px 0 0; color: #a09b92; font-size: .75rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="portrait" src="assets/image.webp" alt="تصویر سعید قدیانی">
+    <section class="content">
+      <h1>سعید قدیانی</h1>
+      <p class="caption">یاد و خاطره‌ات همیشه زنده خواهد ماند.</p>
+
+      <div class="player-box">
+        <button class="player" id="play1" type="button">▶ پخش آهنگ پدر</button>
+        <p class="song">پدر - سیاوش شمس</p>
+        <audio id="audio1" preload="metadata" src="assets/1.mp3"></audio>
+      </div>
+
+      <div class="player-box">
+        <button class="player" id="play2" type="button">▶ پخش آهنگ اگه بتونم فراموش کنم</button>
+        <p class="song">unutabilsem - emrah</p>
+        <audio id="audio2" preload="metadata" src="assets/2.mp3"></audio>
+      </div>
+
+      <p class="note">برای شنیدن آهنگ، دکمه پخش را لمس کنید.</p>
+    </section>
+  </main>
+
+  <script>
+    const audios = [
+      { audio: document.getElementById('audio1'), button: document.getElementById('play1') },
+      { audio: document.getElementById('audio2'), button: document.getElementById('play2') }
+    ];
+
+    audios.forEach(({ audio, button }) => {
+      button.addEventListener('click', async () => {
+        if (audio.paused) {
+          // توقف پخش آهنگ دیگر
+          audios.forEach(item => {
+            if (item.audio !== audio && !item.audio.paused) {
+              item.audio.pause();
+            }
+          });
+          try {
+            await audio.play();
+            button.textContent = 'Ⅱ توقف آهنگ';
+          } catch (_) {
+            button.textContent = 'پخش ناموفق بود؛ دوباره لمس کنید';
+          }
+        } else {
+          audio.pause();
+          button.textContent = '▶ ادامه پخش آهنگ';
+        }
+      });
+
+      audio.addEventListener('ended', () => button.textContent = '▶ پخش دوباره آهنگ');
+      audio.addEventListener('pause', () => {
+        if (audio.currentTime > 0 && !audio.ended) {
+          button.textContent = '▶ ادامه پخش آهنگ';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
